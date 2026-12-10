@@ -641,6 +641,13 @@
         <button onclick="zoomOut()" class="hover:bg-[#3f3f46] text-white w-10 h-10 rounded-full font-bold transition-colors flex items-center justify-center modal-zoom-btn">-</button>
         <button onclick="zoomIn()" class="hover:bg-[#3f3f46] text-white w-10 h-10 rounded-full font-bold transition-colors flex items-center justify-center modal-zoom-btn">+</button>
       </div>
+
+      <!-- Switch ATS / Non ATS -->
+      <div class="cv-switch-wrapper flex items-center gap-2 bg-[#27272a] p-1.5 rounded-full border border-white/5">
+        <button id="cvSwitchNonATS" onclick="switchCV('nonats')" class="cv-switch-btn active px-4 py-2 rounded-full text-sm font-semibold transition-colors">Non ATS</button>
+        <button id="cvSwitchATS" onclick="switchCV('ats')" class="cv-switch-btn px-4 py-2 rounded-full text-sm font-semibold transition-colors">ATS</button>
+      </div>
+
       <div class="flex w-full sm:w-auto gap-3">
         <a href="cv/CV Muhammad Rahmadani.pdf" download="" class="flex-1 sm:flex-none text-center bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3 rounded-full transition-colors shadow-[0_0_15px_rgba(37,99,235,0.4)]"><span data-key="download_cv_btn">Download PDF</span></a>
       </div>
@@ -801,5 +808,29 @@
   </div>
 </div>
 <script src="script.js"></script>
+<script>
+// ===== CV ATS / Non ATS Switch =====
+function switchCV(type) {
+  const cvImg = document.getElementById('cvImg');
+  const btnATS = document.getElementById('cvSwitchATS');
+  const btnNonATS = document.getElementById('cvSwitchNonATS');
+
+  if (type === 'ats') {
+    cvImg.src = 'cv/CV_ATS_page-0001.jpg';
+    btnATS.classList.add('active');
+    btnNonATS.classList.remove('active');
+  } else {
+    cvImg.src = 'cv/CV github_page-0001.jpg';
+    btnNonATS.classList.add('active');
+    btnATS.classList.remove('active');
+  }
+
+  // Reset zoom & posisi saat switch
+  if (typeof cvScale !== 'undefined') cvScale = 1;
+  if (typeof cvPanX !== 'undefined') cvPanX = 0;
+  if (typeof cvPanY !== 'undefined') cvPanY = 0;
+  cvImg.style.transform = 'translate(0px, 0px) scale(1)';
+}
+</script>
 </body>
 </html>
