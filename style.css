@@ -34,6 +34,9 @@ body {
   animation: pulse-bg 10s ease-in-out infinite;
 }
 
+.cv-switch-btn { color: #a1a1aa; } .cv-switch-btn.active { background: #3b82f6; color: #fff; }
+
+
 /* Floating Particles */
 @keyframes float-particle {
   0% { transform: translateY(0) scale(1); opacity: 0.3; }
